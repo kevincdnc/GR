@@ -67,7 +67,17 @@ td.joueur{padding:0}
 .annee i{display:grid;place-items:center;margin:auto;width:30px;height:30px;border-radius:50%;font-style:normal;color:var(--blue-100)}
 .annee i.p1{background:var(--yellow-400);color:var(--blue-900);font-weight:600}
 .annee i.p3{box-shadow:inset 0 0 0 1px var(--blue-300);color:var(--white)}
-.annee i.p0{color:var(--blue-300);opacity:.6}
+.pr{color:var(--blue-300)}
+.annee i.pr{color:var(--blue-300)}
+#tous{display:block;width:100%;height:48px;background:none;border:0;border-top:1px solid var(--blue-700);border-bottom:1px solid var(--blue-700);cursor:pointer;color:var(--blue-100);font-size:15px}
+#tous:hover{background:var(--blue-800)}
+#tous[hidden]{display:none}
+.legende{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;margin-top:16px}
+.legende i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;color:var(--white)}
+.legende span{display:flex;align-items:center;gap:8px;margin-right:12px}
+.legende .p1{background:var(--yellow-400);color:var(--blue-900)}
+.legende .p3{box-shadow:inset 0 0 0 1px var(--blue-300)}
+.legende .pr{color:var(--blue-300)}
 .val{width:84px;color:var(--blue-300)}
 th.val{padding:0;white-space:nowrap}
 th.val button{background:none;border:0;padding:0;width:100%;height:42px;cursor:pointer}
@@ -78,16 +88,34 @@ td.val.actif{color:var(--white);font-weight:600;font-size:17px}
 #vide:empty{display:none}
 #vide{padding-block:24px;color:var(--blue-300)}
 
+/* Mises */
+#palmares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;margin-top:28px}
+#palmares h3{font-size:17px;font-weight:500}
+#palmares .note{font-size:14px;line-height:1.35;min-height:2.7em;margin:2px 0 12px}
+#palmares li{border-top:1px solid rgb(50 50 154/.75)}
+#palmares button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;background:none;border:0;padding:8px 0;text-align:left;cursor:pointer;line-height:1.35}
+#palmares button:hover span{color:var(--yellow-400)}
+#palmares span{font-weight:500}
+#palmares small{grid-row:2;font-size:14px;color:var(--blue-300)}
+#palmares b{grid-area:1/2/3/3;font-size:20px;font-weight:500}
+#palmares li:first-child b{color:var(--yellow-400)}
+
 /* Éditions */
 .defile{overflow-x:auto;margin-top:20px}
 #grille{min-width:720px;table-layout:fixed}
-#grille th:first-child{width:64px;text-align:left}
+#grille th:first-child{width:76px;text-align:left}
 #grille td,#grille thead th{text-align:left}
 #grille tbody th{border-top:1px solid rgb(50 50 154/.75)}
 #grille td{height:44px}
 #grille td button{background:none;border:0;padding:0;height:43px;width:100%;text-align:left;cursor:pointer}
 #grille td button:hover{text-decoration:underline;text-underline-offset:4px}
 #grille tbody tr:first-child td{font-weight:600;color:var(--yellow-400)}
+#grille tbody td{color:var(--blue-300)}
+#grille tbody td.paye{color:var(--white)}
+#grille tbody tr:first-child td{color:var(--yellow-400)}
+#grille tfoot th{border-top:1px solid rgb(50 50 154/.75)}
+#grille tfoot tr:first-child>*{border-top:1px solid var(--blue-300)}
+#grille tfoot td{height:38px}
 .inconnu{color:var(--blue-300)}
 
 /* Barème */
@@ -107,17 +135,20 @@ footer .logo{color:var(--white)}
 dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(22px,5vw,32px);border:1px solid var(--blue-700);border-radius:16px;background:var(--blue-900);color:var(--white)}
 dialog::backdrop{background:rgb(8 8 48/.75)}
 dialog h2{font-size:28px;padding-right:48px}
+.parcours.plat{height:auto}
+dialog p.cle{font-size:14px;margin:-12px 0 20px}
 dialog>p{color:var(--blue-300);margin-top:4px}
 #fermer{position:absolute;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:8px;background:none;cursor:pointer;display:grid;place-items:center;color:var(--blue-100)}
 #fermer:hover{background:var(--blue-800)}
 #fermer svg{width:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
-.parcours{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;height:154px;margin-block:20px 24px;text-align:center}
+.parcours{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;height:172px;margin-block:20px 24px;text-align:center}
 .parcours li{display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;color:var(--blue-300)}
 .parcours b{font-weight:500;font-size:15px;color:var(--white);margin-bottom:4px}
-.parcours i{height:var(--h);background:var(--blue-700);border-radius:4px 4px 0 0;margin-bottom:8px}
+.parcours i{flex:none;height:var(--h);background:var(--blue-700);border-radius:4px 4px 0 0;margin-bottom:8px}
 .parcours .p3 i{background:var(--blue-300)}
 .parcours .p1 i{background:var(--yellow-400)}
 .parcours .p0 b{color:var(--blue-300)}
+.parcours small{font-size:13px;line-height:1.2}
 dialog dl{gap:0 16px}
 dialog dl>div{border-top:1px solid var(--blue-700);padding-block:12px}
 dialog dd{font-size:20px;font-weight:500}
@@ -125,6 +156,7 @@ dialog dd{font-size:20px;font-weight:500}
 @media(min-width:1041px){#tri{display:none}}
 @media(max-width:1040px){
   .aide{display:none}
+  #palmares{grid-template-columns:repeat(2,minmax(0,1fr))}
   #liste-records{grid-template-columns:repeat(3,minmax(0,1fr))}
   #liste-records>div:nth-child(3n+1){padding-left:0;border-left:0}
   #liste-records>div:nth-child(n+4){border-top:1px solid var(--blue-700)}
@@ -135,7 +167,8 @@ dialog dd{font-size:20px;font-weight:500}
 @media(max-width:640px){
   header .large{height:56px}
   .logo{font-size:16px}
-  nav{font-size:14px;gap:12px}
+  nav{font-size:14px;gap:11px}
+  nav a[href="#points"]{display:none}
   nav a[href="#classement"]{display:none}
   #recherche{width:100%}
   fieldset{width:100%;justify-content:space-between}
@@ -149,8 +182,10 @@ dialog dd{font-size:20px;font-weight:500}
   .val{width:64px;text-align:right}
   th.val button{text-align:right}
   th.val.actif button{box-shadow:none}
+  #palmares{grid-template-columns:minmax(0,1fr);gap:32px}
+  #palmares .note{min-height:0}
   #grille{min-width:640px}
-  #grille th:first-child{width:44px;position:sticky;left:0;background:var(--blue-900)}
+  #grille th:first-child{width:68px;position:sticky;left:0;background:var(--blue-900)}
   #liste-records{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px 20px}
   #liste-records>div{padding:12px 8px 12px 14px;border-left:1px solid var(--blue-700)!important}
   #liste-records>div:nth-child(even){padding-left:14px}

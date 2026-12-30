@@ -1,12 +1,91 @@
 {
   "bareme": [25, 18, 15, 12, 10, 8, 6, 4, 2],
-  "alias": {},
+  "alias": { "Trist": "Tristan", "Kevin C": "Kevin", "Kev Q": "Kevin" },
   "editions": [
-    { "annee": 2021, "classement": ["Ufuck", "Ben M", "Jm C", "Boto", "Flavien", "Nico M", "Rou", "Antho lg", "Thib"] },
-    { "annee": 2022, "classement": ["Tristan", "Thib", "Vince", "Boto", null, null, null, null] },
-    { "annee": 2023, "classement": ["Niks", "Toto", "Cedric", "Kevin", "Boto", "Milan", "Jm C", "Ghis", "Flavien"] },
-    { "annee": 2024, "classement": ["Brewenn", "Rou", "Thib", "Yvon", "Ruud", "Flavien", "Pep", "Bruno", "Aela"] },
-    { "annee": 2025, "classement": ["Jean Marie", "Kevin", "Thib", "Steph", "Sebiche", "Christophe", "Kev T", "Trist", "Ghis"] },
-    { "annee": 2026, "classement": ["Yvon", "Juan", "Fernando", "Thib", "Regis", "Sacha", "Brewenn", "Tanguy", "Kev T"] }
+    {
+      "annee": 2021,
+      "payes": 3,
+      "classement": ["Ufuck", "Ben M", "Jm C", "Boto", "Flavien", "Nico M", "Rou", "Antho lg", "Thib"],
+      "feuille": {
+        "Vivien": [0, 0], "Vince Q": [1, 1], "Matt": [2, 1], "Rou": [1, 1],
+        "Kevin": [1, 1], "Thib": [0, 1], "Antho G": [0, 0], "Ben M": [0, 0],
+        "Thom L": [0, 0], "Vince G": [0, 0], "Thom P": [3, 1], "Nico L": [0, 1],
+        "Jm C": [0, 1], "Antho C": [1, 0], "Nico M": [1, 1], "Julien H": [0, 1],
+        "Bruno": [0, 1], "Vero": [2, 0], "Servan": [0, 0], "Morgan": [0, 0],
+        "Didier": [1, 0], "Boto": [1, 1], "Ufuck": [0, 0]
+      }
+    },
+    {
+      "annee": 2022,
+      "payes": 4,
+      "classement": ["Tristan", "Thib", "Vince", "Boto", null, null, null, null]
+    },
+    {
+      "annee": 2023,
+      "payes": 4,
+      "classement": ["Niks", "Toto", "Cedric", "Kevin", "Boto", "Milan", "Jm C", "Ghis", "Flavien"],
+      "feuille": {
+        "Bruno": [0, 1], "Yo Gily": [0, 1], "Guillaume M": [1, 1], "Rou": [0, 1],
+        "Sebiche": [1, 1], "Charles": [0, 1], "Vince Q": [1, 1], "Cedric": [0, 1],
+        "Cyril": [1, 1], "Milan": [2, 1], "Kevin": [2, 1], "Kev T": [0, 1],
+        "Thib": [2, 1], "Flo B": [0, 1], "Brewenn": [0, 1], "Morgan": [0, 1],
+        "Tristan": [0, 1], "Antho lg": [0, 1], "Yvon": [1, 1], "Alex": [2, 1],
+        "Matt LN": [0, 1], "Pierre": [0, 1], "Flavien": [0, 1], "Kev Po": [1, 1],
+        "Jm C": [1, 1], "Niks": [0, 1], "Toto": [0, 1], "Thom P": [2, 1],
+        "Tanguy": [2, 1], "Ghis": [0, 0], "Boto": [1, 1], "Vivien": [1, 0],
+        "Jeremy": [1, 0], "Servan": [0, 1], "Anthony": [0, 1], "Pep": [1, 0]
+      }
+    },
+    {
+      "annee": 2024,
+      "payes": 4,
+      "classement": ["Brewenn", "Rou", "Thib", "Yvon", "Ruud", "Flavien", "Pep", "Bruno", "Aela"],
+      "feuille": {
+        "Matthieu P": [0, 0], "Michael": [1, 1], "Bruno": [2, 1], "Rou": [1, 1],
+        "Cedric": [0, 1], "Cyril": [2, 1], "Kevin": [1, 1], "Yvon": [1, 1],
+        "Alex": [0, 1], "Dimitri": [2, 1], "Tristan": [0, 1], "Seb S": [0, 1],
+        "Arthur": [1, 1], "Christophe": [1, 1], "Thib": [0, 1], "Matt T": [0, 1],
+        "Flo B": [2, 1], "Brewenn": [0, 1], "?": [2, 0], "Flavien": [0, 1],
+        "Aela": [0, 1], "Antho C": [0, 1], "Jeremy": [0, 1], "Pep": [1, 1],
+        "Servan": [0, 0], "Morgan": [0, 1], "Matthieu G": [0, 1], "Olivier": [1, 1],
+        "Kev T": [1, 1], "Boto": [2, 0], "Thom P": [0, 1], "Ghis": [0, 1],
+        "Milan": [0, 1], "Alan F": [1, 1], "Matt LN": [1, 1], "Ruud": [0, 1],
+        "Evan": [1, 0]
+      }
+    },
+    {
+      "annee": 2025,
+      "payes": 5,
+      "classement": ["Jean Marie", "Kevin", "Thib", "Steph", "Sebiche", "Christophe", "Kev T", "Trist", "Ghis"],
+      "feuille": {
+        "Thib": [0, 1], "Thom P": [0, 1], "Kevin": [0, 1], "Clem A": [1, 1],
+        "Aela": [0, 1], "Ghis": [1, 1], "Toto": [0, 1], "Julien D": [2, 1],
+        "Christophe": [0, 1], "Niks": [1, 1], "Cyril": [2, 1], "Lein": [0, 1],
+        "Boto": [1, 1], "Kev T": [0, 1], "Marc": [1, 1], "Steph": [1, 1],
+        "Tristan": [1, 1], "Arthur": [3, 1], "Evan": [1, 0], "Dimitri": [1, 1],
+        "Sebiche": [0, 1], "Servan": [2, 1], "Thib S": [3, 1], "Ruud": [0, 1],
+        "Jeremy": [2, 1], "Matthieu O": [1, 1], "Michael": [1, 1], "Pierrot": [0, 1],
+        "Ronan": [0, 0], "Nico": [0, 0], "Bruno": [0, 1], "Matt LN": [0, 1],
+        "Jean Marie": [1, 1], "Flavien": [0, 1], "Alex": [0, 1], "Olivier": [1, 1]
+      }
+    },
+    {
+      "annee": 2026,
+      "payes": 5,
+      "classement": ["Yvon", "Juan", "Fernando", "Thib", "Regis", "Sacha", "Brewenn", "Tanguy", "Kev T"],
+      "feuille": {
+        "Niks": [1, 0], "Cyril": [1, 1], "Lein": [1, 1], "Yvon": [0, 0],
+        "Christophe": [0, 1], "Fernando": [1, 1], "Adrian": [0, 0], "Brewenn": [2, 1],
+        "Boto": [0, 1], "Regis": [0, 0], "Pierre": [0, 1], "Rou": [1, 1],
+        "Kev T": [1, 1], "Sebiche": [1, 1], "Pierre Yves": [0, 1], "Marc": [1, 1],
+        "Thierry": [1, 1], "Jule": [0, 1], "Kevin": [1, 0], "Sacha": [0, 1],
+        "Juan": [1, 1], "Tristan": [1, 1], "Vincent": [0, 1], "Thib": [2, 1],
+        "Matt LN": [0, 0], "Charles": [0, 1], "Gurvan": [1, 1], "Jean Marie": [2, 1],
+        "Bruno": [2, 1], "Ruud": [2, 1], "Antho": [1, 1], "Ghis": [2, 1],
+        "Jm C": [4, 1], "Servan": [0, 0], "Thom": [0, 0], "Thib S": [0, 1],
+        "Blachy": [0, 1], "Thom P": [0, 1], "Antho G": [0, 1], "Kev Po": [1, 1],
+        "Tanguy": [1, 1], "Olivier": [1, 0]
+      }
+    }
   ]
 }

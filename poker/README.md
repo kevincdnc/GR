@@ -4,14 +4,22 @@ Classement de tous les temps du tournoi. Page statique, sans dépendance, servie
 
 ## Ajouter une édition
 
-Tout se passe dans [`resultats.json`](resultats.json) : ajouter une ligne à `editions`, les joueurs du 1er au dernier.
+Tout se passe dans [`resultats.json`](resultats.json) : ajouter un bloc à `editions`.
 
 ```json
-{ "annee": 2027, "classement": ["Premier", "Deuxième", "Troisième"] }
+{
+  "annee": 2027,
+  "payes": 5,
+  "classement": ["Premier", "Deuxième", "Troisième"],
+  "feuille": { "Premier": [0, 1], "Deuxième": [2, 1], "Autre joueur": [1, 0] }
+}
 ```
 
-- `null` pour une place dont le joueur est inconnu.
-- Toujours écrire un joueur de la même façon. S'il a deux noms, les relier dans `alias` : `"alias": { "Ancien nom": "Nom affiché" }`.
+- `payes` : nombre de places payées.
+- `classement` : du 1er au dernier classé ; `null` pour une place dont le joueur est inconnu.
+- `feuille` : tous les inscrits, avec `[recaves, add-on]`. La cave est comptée d'office. Facultatif si la feuille est perdue.
+  Une ligne illisible s'écrit `"?"` : elle compte dans les totaux, sans joueur.
+- Toujours écrire un joueur de la même façon. S'il a deux noms, les relier dans `alias` : `"alias": { "Autre nom": "Nom affiché" }`.
 - `bareme` : points de la 1re à la 9e place. Au-delà, 0 point.
 
 Classement, évolutions, records et fiches joueurs sont recalculés tout seuls (`stats.js`). Le build refuse un

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hénaff Poker Day</title>
-<meta name="claude:search" content="Classement de tous les temps d'un tournoi de poker annuel : leaderboard, palmarès par édition, records et fiche de chaque joueur. On trie, on cherche un joueur et on ouvre son parcours. Tableau sobre sur fond bleu nuit, touches de jaune doré.">
+<meta name="claude:search" content="Classement de tous les temps d'un tournoi de poker annuel : leaderboard, résultats par édition, mises et recaves, joueurs jamais payés et fiche de chaque joueur. On trie, on cherche un joueur et on ouvre son parcours. Tableau sobre sur fond bleu nuit, touches de jaune doré.">
 <meta name="description" content="Le classement de tous les temps du Hénaff Poker Day : points, titres, podiums et résultats de chaque édition depuis 2021.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hénaff Poker Day : le classement de tous les temps">
@@ -23,6 +23,7 @@
     <a class="logo" href="#classement"><span>Hénaff</span> Poker Day</a>
     <nav aria-label="Sections">
       <a href="#classement">Classement</a>
+      <a href="#mises">Mises</a>
       <a href="#editions">Éditions</a>
       <a href="#points">Barème</a>
     </nav>
@@ -39,15 +40,23 @@
       <fieldset id="tri">
         <legend class="sr">Classer par</legend>
         <label><input type="radio" name="tri" id="tri-points" value="points" checked><span>Points</span></label>
-        <label><input type="radio" name="tri" id="tri-titres" value="titres"><span>Titres</span></label>
-        <label><input type="radio" name="tri" id="tri-podiums" value="podiums"><span>Podiums</span></label>
-        <label><input type="radio" name="tri" id="tri-presences" value="presences"><span>Présences</span></label>
+        <label><input type="radio" name="tri" id="tri-payees" value="payees"><span>Payées</span></label>
+        <label><input type="radio" name="tri" id="tri-mises" value="mises"><span>Mises</span></label>
+        <label><input type="radio" name="tri" id="tri-presences" value="presences"><span>Particip.</span></label>
       </fieldset>
       <input type="search" id="recherche" autocomplete="off" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur">
     </div>
     <table id="tableau"></table>
     <p id="vide" role="status"></p>
+    <button type="button" id="tous" aria-expanded="false"></button>
+    <p class="note legende"><span><i class="p1">1</i>victoire</span><span><i class="p3">2</i>podium</span><span><i>4</i>classé</span><span><i class="pr">•</i>a joué, hors classement</span></p>
     <noscript><p>Le classement a besoin de JavaScript pour s'afficher.</p></noscript>
+  </section>
+
+  <section id="mises">
+    <h2>Qui a misé, qui a touché</h2>
+    <p class="note">Une mise = une cave, une recave ou un add-on.<span id="sans-feuille"></span></p>
+    <div id="palmares"></div>
   </section>
 
   <section id="editions">
@@ -59,7 +68,7 @@
     <h2>Barème</h2>
     <p class="note">Points attribués selon la place, à chaque édition.</p>
     <ol id="bareme"></ol>
-    <p class="note">En cas d'égalité : nombre de titres, puis de podiums, puis meilleure place. Une présence compte quand le joueur figure dans le classement de l'édition.</p>
+    <p class="note">En cas d'égalité : nombre de titres, puis de podiums, puis meilleure place. Une participation compte dès que le joueur figure sur la feuille d'inscription ou dans le classement.</p>
   </section>
 </main>
 
