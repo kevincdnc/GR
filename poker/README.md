@@ -1,4 +1,4 @@
-# Hénaff Poker Day
+# Hénaff Poker Day Classement
 
 Classement de tous les temps du tournoi. Page statique, sans dépendance, servie sous `/poker/`.
 

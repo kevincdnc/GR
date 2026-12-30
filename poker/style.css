@@ -28,6 +28,7 @@ header{position:sticky;top:0;z-index:5;background:var(--blue-900);border-top:4px
 header .large{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px}
 .logo{font:19px/1 Caprasimo,Georgia,serif;white-space:nowrap}
 .logo span{color:var(--yellow-400)}
+.logo small{font:400 .95em/1 Outfit,system-ui,sans-serif;color:var(--blue-100);margin-left:.15em}
 nav{display:flex;gap:clamp(14px,3vw,32px);font-size:15px}
 nav a{display:flex;align-items:center;height:44px;color:var(--blue-100)}
 nav a:hover{color:var(--white)}
@@ -166,7 +167,7 @@ dialog dd{font-size:20px;font-weight:500}
 }
 @media(max-width:640px){
   header .large{height:56px}
-  .logo{font-size:16px}
+  .logo{font-size:15px}
   nav{font-size:14px;gap:11px}
   nav a[href="#points"]{display:none}
   nav a[href="#classement"]{display:none}
