@@ -11,6 +11,9 @@ https://kevincdnc.github.io/GR/ est un **hub** qui donne accès à chaque servic
 - **Design system** — fondations et composants communs, documentation vivante :
   https://kevincdnc.github.io/GR/design-system/
 
+À part : **Hénaff Poker Day** ([`poker/`](poker/README.md)), le classement du tournoi, page autonome servie sous
+https://kevincdnc.github.io/GR/poker/ (non liée depuis le hub).
+
 L'interface de Routdoor vient d'un prototype Claude Design (README d'origine dans
 [`docs/design-handoff.md`](docs/design-handoff.md)). Thème sombre par défaut, typographie Barlow (texte)
 et Barlow Semi Condensed (chiffres, titres), servies avec le site.

@@ -1,0 +1,12 @@
+{
+  "bareme": [25, 18, 15, 12, 10, 8, 6, 4, 2],
+  "alias": {},
+  "editions": [
+    { "annee": 2021, "classement": ["Ufuck", "Ben M", "Jm C", "Boto", "Flavien", "Nico M", "Rou", "Antho lg", "Thib"] },
+    { "annee": 2022, "classement": ["Tristan", "Thib", "Vince", "Boto", null, null, null, null] },
+    { "annee": 2023, "classement": ["Niks", "Toto", "Cedric", "Kevin", "Boto", "Milan", "Jm C", "Ghis", "Flavien"] },
+    { "annee": 2024, "classement": ["Brewenn", "Rou", "Thib", "Yvon", "Ruud", "Flavien", "Pep", "Bruno", "Aela"] },
+    { "annee": 2025, "classement": ["Jean Marie", "Kevin", "Thib", "Steph", "Sebiche", "Christophe", "Kev T", "Trist", "Ghis"] },
+    { "annee": 2026, "classement": ["Yvon", "Juan", "Fernando", "Thib", "Regis", "Sacha", "Brewenn", "Tanguy", "Kev T"] }
+  ]
+}

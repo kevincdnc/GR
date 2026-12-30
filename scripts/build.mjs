@@ -14,6 +14,7 @@
 //   printrace.html      -> dist/printrace/studio/index.html (studio Printrace)
 //   printrace-login.html -> dist/printrace/login/index.html (connexion : entrée du produit)
 //   design-system.html  -> dist/design-system/index.html  (documentation du design system)
+//   poker/              -> dist/poker/                    (Hénaff Poker Day : page statique copiée telle quelle)
 //
 // Performances (dist/) : un seul script minifié par page (esbuild), chargé en
 // « defer » ; site Printrace et hub pré-rendus en HTML (React côté serveur),
@@ -30,6 +31,7 @@ import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
 import { createHash } from 'node:crypto'
 import { buildStage } from '../lib/gpx.mjs'
+import { calculer } from '../poker/stats.js'
 
 const require = createRequire(import.meta.url)
 const Babel = require('@babel/standalone')
@@ -253,6 +255,13 @@ export function build({ single = false } = {}) {
     writeFileSync(join(out, 'robots.txt'), `User-agent: *\nDisallow: /GR/design-system/\nDisallow: /GR/printrace/v1/\nSitemap: ${SITE}sitemap.xml\n`)
     // Carte intégrable (iframe) : page légère, sans React
     writeFileSync(join(out, 'embed.html'), readFileSync(join(ROOT, 'embed.html'), 'utf8'))
+    // Hénaff Poker Day : page autonome ; un resultats.json mal rempli arrête le build
+    try {
+      calculer(JSON.parse(readFileSync(join(ROOT, 'poker', 'resultats.json'), 'utf8')))
+    } catch (e) {
+      throw new Error(`[poker] resultats.json : ${e.message}`)
+    }
+    cpSync(join(ROOT, 'poker'), join(out, 'poker'), { recursive: true, filter: (f) => !f.endsWith('README.md') })
     console.log(`dist/ prêt en ${Date.now() - t0} ms (${pages.length} pages, ${scripts.length} scripts)`)
     return
   }
