@@ -48,7 +48,7 @@ function joueurs({ bareme }, editions) {
     const id = slug(nom)
     if (!parId.has(id)) {
       parId.set(id, { id, nom, places: {}, engagements: {}, present: {}, points: 0, titres: 0, podiums: 0, payees: 0, top: 0, presences: 0,
-        meilleure: Infinity, somme: 0, caves: 0, recaves: 0, addons: 0, mises: 0, pointsMises: 0, maxRecaves: 0, anneeMax: null })
+        meilleure: Infinity, somme: 0, caves: 0, mises: 0, pointsMises: 0 })
     }
     return parId.get(id)
   }
@@ -71,13 +71,10 @@ function joueurs({ bareme }, editions) {
     for (const [nom, [recaves, addons]] of Object.entries(feuille)) {
       if (nom === ILLISIBLE) continue
       const j = fiche(nom)
-      j.engagements[annee] = { recaves, addons, mises: 1 + recaves + addons }
+      j.engagements[annee] = { mises: 1 + recaves + addons }
       j.caves++
-      j.recaves += recaves
-      j.addons += addons
       j.mises += 1 + recaves + addons
       j.pointsMises += bareme[j.places[annee] - 1] ?? 0
-      if (recaves > j.maxRecaves) { j.maxRecaves = recaves; j.anneeMax = annee }
       presents.add(j)
     }
     for (const nom of participants) presents.add(fiche(nom))
@@ -112,7 +109,7 @@ export function calculer(data) {
     const feuille = Object.fromEntries(Object.entries(e.feuille ?? {}).map(([n, m]) => [nommer(n), m]))
     const lignes = Object.values(feuille)
     const somme = (i) => lignes.reduce((t, m) => t + m[i], 0)
-    const totaux = lignes.length ? { joueurs: lignes.length, recaves: somme(0), addons: somme(1), mises: lignes.length + somme(0) + somme(1) } : null
+    const totaux = lignes.length ? { joueurs: lignes.length, mises: lignes.length + somme(0) + somme(1) } : null
     const connus = e.classement.map(nommer)
     const participants = (e.participants ?? []).map(nommer)
     // Sans feuille : nombre minimum de joueurs, ceux dont on a la trace
