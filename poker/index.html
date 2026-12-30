@@ -24,7 +24,7 @@
     <nav aria-label="Sections">
       <a href="#classement">Classement</a>
       <a href="#editions">Éditions</a>
-      <a href="#records">Records</a>
+      <a href="#points">Barème</a>
     </nav>
   </div>
 </header>
@@ -33,8 +33,9 @@
   <section id="classement">
     <h1>Classement général</h1>
     <p id="accroche" class="note">Hénaff Poker Day, toutes éditions confondues</p>
-    <ol id="podium" aria-label="Les trois premiers du classement général"></ol>
+    <dl id="liste-records"></dl>
     <div class="outils">
+      <p class="note aide">Cliquez sur une colonne pour trier, sur un joueur pour voir son parcours.</p>
       <fieldset id="tri">
         <legend class="sr">Classer par</legend>
         <label><input type="radio" name="tri" id="tri-points" value="points" checked><span>Points</span></label>
@@ -51,12 +52,7 @@
 
   <section id="editions">
     <h2>Résultats par édition</h2>
-    <div id="grille"></div>
-  </section>
-
-  <section id="records">
-    <h2>Records</h2>
-    <dl id="liste-records"></dl>
+    <div class="defile" tabindex="0" role="region" aria-label="Résultats par édition"><table id="grille"></table></div>
   </section>
 
   <section id="points">

@@ -48,15 +48,16 @@ function joueurs({ bareme, alias = {} }, editions) {
     j.serie = Math.max(j.serie, j.enCours)
     j.derniere = i
   }))
-  return [...parId.values()].map((j) => ({ ...j, moyenne: j.somme / j.presences }))
+  return [...parId.values()].map((j) => ({ ...j, moyenne: j.somme / j.presences, ratio: j.points / j.presences }))
 }
 
 // Rang partagé uniquement en cas d'égalité parfaite sur tous les critères
+const CROISSANT = ['meilleure', 'moyenne'] // plus petit = mieux
 const DEPARTAGE = ['points', 'titres', 'podiums', 'meilleure']
 export function classer(liste, critere = 'points') {
   const cles = [critere, ...DEPARTAGE.filter((c) => c !== critere)]
   const cmp = (a, b) => {
-    for (const c of cles) if (a[c] !== b[c]) return c === 'meilleure' ? a[c] - b[c] : b[c] - a[c]
+    for (const c of cles) if (a[c] !== b[c]) return CROISSANT.includes(c) ? a[c] - b[c] : b[c] - a[c]
     return 0
   }
   const tri = [...liste].sort((a, b) => cmp(a, b) || a.nom.localeCompare(b.nom, 'fr'))

@@ -32,17 +32,12 @@ nav{display:flex;gap:clamp(14px,3vw,32px);font-size:15px}
 nav a{display:flex;align-items:center;height:44px;color:var(--blue-100)}
 nav a:hover{color:var(--white)}
 
-/* Podium */
-#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:32px 44px}
-#podium button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;width:100%;height:100%;text-align:left;background:var(--blue-800);border:1px solid var(--blue-700);border-radius:12px;padding:20px 22px;cursor:pointer;transition:border-color .15s}
-#podium li:first-child button{border-color:var(--yellow-400)}
-#podium button:hover{border-color:var(--blue-300)}
-#podium .place{grid-column:1/-1;font-size:14px;color:var(--blue-300)}
-#podium li:first-child .place{color:var(--yellow-400)}
-#podium .nom{font-size:24px;font-weight:500;line-height:1.2}
-#podium .pts{color:var(--blue-300);font-size:14px;white-space:nowrap}
-#podium .pts b{font-size:24px;font-weight:500;color:var(--white)}
-#podium .detail{grid-column:1/-1;font-size:14px;color:var(--blue-300);margin-top:6px}
+/* Bandeau de statistiques */
+#liste-records{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-block:32px 36px;border-block:1px solid var(--blue-700)}
+#liste-records>div{padding:18px 12px 18px 18px;border-left:1px solid var(--blue-700)}
+#liste-records>div:first-child{padding-left:0;border:0}
+#liste-records dd:nth-of-type(1){font-size:21px;font-weight:500;line-height:1.25;margin-block:4px 2px}
+#liste-records dd:nth-of-type(2){font-size:14px;color:var(--blue-300)}
 
 /* Outils */
 .outils{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:12px}
@@ -66,37 +61,38 @@ th.joueur,td.joueur{text-align:left}
 td.joueur{padding:0}
 .joueur button{background:none;border:0;padding:0 6px;height:49px;width:100%;text-align:left;font-weight:500;cursor:pointer;white-space:nowrap}
 .joueur button:hover{color:var(--yellow-400)}
-.evol{font-size:14px;color:var(--blue-300);width:76px}
+.evol{font-size:14px;color:var(--blue-300);width:70px}
 .evol .plus{color:var(--white)}
-.annee{width:62px}
+.annee{width:48px}
 .annee i{display:grid;place-items:center;margin:auto;width:30px;height:30px;border-radius:50%;font-style:normal;color:var(--blue-100)}
 .annee i.p1{background:var(--yellow-400);color:var(--blue-900);font-weight:600}
 .annee i.p3{box-shadow:inset 0 0 0 1px var(--blue-300);color:var(--white)}
 .annee i.p0{color:var(--blue-300);opacity:.6}
-.val{width:92px;color:var(--blue-300)}
+.val{width:84px;color:var(--blue-300)}
+th.val{padding:0;white-space:nowrap}
+th.val button{background:none;border:0;padding:0;width:100%;height:42px;cursor:pointer}
+th.val button:hover{color:var(--white)}
+th.val.actif button{box-shadow:inset 0 -2px var(--yellow-400)}
 th.val.actif{color:var(--white)}
 td.val.actif{color:var(--white);font-weight:600;font-size:17px}
 #vide:empty{display:none}
 #vide{padding-block:24px;color:var(--blue-300)}
 
 /* Éditions */
-#grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:36px 24px;margin-top:24px}
-h3{font-size:16px;color:var(--blue-300);padding-bottom:10px;border-bottom:1px solid var(--blue-300)}
-#grille li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;height:40px;border-bottom:1px solid rgb(50 50 154/.75)}
-#grille li>span:first-child{color:var(--blue-300);font-size:14px}
-#grille li button{background:none;border:0;padding:0;height:39px;text-align:left;cursor:pointer}
-#grille li:first-child{font-weight:600}
-#grille li:first-child button,#grille li:first-child>span:first-child{color:var(--yellow-400)}
-#grille li button:hover{text-decoration:underline;text-underline-offset:4px}
+.defile{overflow-x:auto;margin-top:20px}
+#grille{min-width:720px;table-layout:fixed}
+#grille th:first-child{width:64px;text-align:left}
+#grille td,#grille thead th{text-align:left}
+#grille tbody th{border-top:1px solid rgb(50 50 154/.75)}
+#grille td{height:44px}
+#grille td button{background:none;border:0;padding:0;height:43px;width:100%;text-align:left;cursor:pointer}
+#grille td button:hover{text-decoration:underline;text-underline-offset:4px}
+#grille tbody tr:first-child td{font-weight:600;color:var(--yellow-400)}
 .inconnu{color:var(--blue-300)}
 
-/* Records et barème */
+/* Barème */
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
-#liste-records{margin-top:24px}
-#liste-records>div{border-top:1px solid var(--blue-700);padding:18px 0 26px}
 dt{font-size:14px;color:var(--blue-300)}
-#liste-records dd:nth-of-type(1){font-size:21px;font-weight:500;margin-block:4px 2px}
-#liste-records dd:nth-of-type(2){font-size:15px;color:var(--blue-100)}
 #bareme{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));margin-block:20px;border-block:1px solid var(--blue-700)}
 #bareme li{padding:14px 0;text-align:center}
 #bareme span:not(.sr){display:block;font-size:14px;color:var(--blue-300)}
@@ -126,7 +122,12 @@ dialog dl{gap:0 16px}
 dialog dl>div{border-top:1px solid var(--blue-700);padding-block:12px}
 dialog dd{font-size:20px;font-weight:500}
 
-@media(max-width:900px){
+@media(min-width:1041px){#tri{display:none}}
+@media(max-width:1040px){
+  .aide{display:none}
+  #liste-records{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #liste-records>div:nth-child(3n+1){padding-left:0;border-left:0}
+  #liste-records>div:nth-child(n+4){border-top:1px solid var(--blue-700)}
   .val:not(.actif){display:none}
   .annee{width:auto}
   .rang{width:36px}
@@ -136,11 +137,6 @@ dialog dd{font-size:20px;font-weight:500}
   .logo{font-size:16px}
   nav{font-size:14px;gap:12px}
   nav a[href="#classement"]{display:none}
-  #podium{grid-template-columns:minmax(0,1fr);gap:10px;margin-block:24px 28px}
-  #podium button{padding:14px 16px;grid-template-columns:34px minmax(0,1fr) auto;gap:0 6px}
-  #podium .place{grid-column:auto}
-  #podium .nom,#podium .pts b{font-size:19px}
-  #podium .detail{grid-column:2/-1;margin-top:0}
   #recherche{width:100%}
   fieldset{width:100%;justify-content:space-between}
   .evol,.vieux,.siecle{display:none}
@@ -150,9 +146,17 @@ dialog dd{font-size:20px;font-weight:500}
   .rang{width:26px;text-align:left}
   .annee{width:28px}
   .annee i{width:26px;height:26px}
-  .val{width:62px;text-align:right}
-  #grille{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #liste-records{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .val{width:64px;text-align:right}
+  th.val button{text-align:right}
+  th.val.actif button{box-shadow:none}
+  #grille{min-width:640px}
+  #grille th:first-child{width:44px;position:sticky;left:0;background:var(--blue-900)}
+  #liste-records{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px 20px}
+  #liste-records>div{padding:12px 8px 12px 14px;border-left:1px solid var(--blue-700)!important}
+  #liste-records>div:nth-child(even){padding-left:14px}
+  #liste-records>div:nth-child(odd){padding-left:0;border-left:0!important}
+  #liste-records>div:nth-child(n+3){border-top:1px solid var(--blue-700)}
+  #liste-records dd:nth-of-type(1){font-size:18px}
   #bareme{grid-template-columns:repeat(auto-fit,minmax(36px,1fr))}
   #bareme b{font-size:17px}
 }
