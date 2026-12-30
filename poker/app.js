@@ -2,53 +2,46 @@ import { calculer, classer, slug } from './stats.js'
 
 const $ = (id) => document.getElementById(id)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-const suit = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${n}"/></svg>`
 const ord = (n) => (n === 1 ? '1er' : `${n}e`)
 const pl = (n, mot) => `${n} ${mot}${n > 1 && !mot.endsWith('s') ? 's' : ''}`
 const liste = new Intl.ListFormat('fr', { type: 'conjunction' })
 const virgule = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 })
 const couleur = (p) => (!p ? 'p0' : p === 1 ? 'p1' : p <= 3 ? 'p3' : '')
-const UNITES = { points: 'point', titres: 'titre', podiums: 'podium', presences: 'présence' }
 const LIBELLES = { points: 'Points', titres: 'Titres', podiums: 'Podiums', presences: 'Présences' }
 
 function demarrer(S) {
   const { classement, editions, annees, bareme } = S
   const n = annees.length
-  const tete = classement.filter((j) => j.rang === 1)
   document.documentElement.style.setProperty('--n', n)
 
-  /* En-tête */
-  $('accroche').textContent = `Le classement de tous les temps, de ${annees[0]} à ${annees[n - 1]}`
-  const suits = ['pique', 'coeur', 'trefle']
-  $('podium').innerHTML = classement.slice(0, 3).map((j, i) => {
-    const coin = `<span class="coin" aria-hidden="true">${j.rang}${suit(suits[i])}</span>`
-    const mot = Math.max(...j.nom.split(' ').map((m) => m.length))
-    return `<li><button type="button" data-j="${j.id}" aria-label="${esc(j.nom)}, ${ord(j.rang)}, ${pl(j.points, 'point')}">${coin}${coin}
-      <span class="nom" style="--t:${Math.min(28, 120 / mot)}cqi">${esc(j.nom)}</span><span class="pts">${pl(j.points, 'point')}</span></button></li>`
-  }).join('')
+  /* Podium */
+  $('accroche').textContent = `${n} éditions de ${annees[0]} à ${annees[n - 1]}, ${classement.length} joueurs classés`
+  $('podium').innerHTML = classement.slice(0, 3).map((j) => `<li><button type="button" data-j="${j.id}">
+    <span class="place">${ord(j.rang)}</span><span class="nom">${esc(j.nom)}</span>
+    <span class="pts"><b>${j.points}</b> pts</span>
+    <span class="detail">${pl(j.titres, 'titre')}, ${pl(j.podiums, 'podium')}, ${pl(j.presences, 'présence')}</span></button></li>`).join('')
 
-  /* Tableau */
-  const premier = tete[0]
-  $('fait').textContent = tete.length > 1 ? `${liste.format(tete.map((j) => j.nom))} se partagent la tête`
-    : premier.titres ? `${premier.nom} mène avec ${pl(premier.titres, 'titre')}`
-    : `${premier.nom} mène sans avoir encore gagné`
-
-  const mouvement = (j) => {
-    if (n < 2) return ''
-    if (j.evolution === null) return '<small>Nouveau</small>'
-    if (!j.evolution) return ''
-    return `<small>${j.evolution > 0 ? '▲' : '▼'} ${Math.abs(j.evolution)}<span class="sr"> ${Math.abs(j.evolution) > 1 ? 'places' : 'place'} depuis ${annees[n - 2]}</span></small>`
+  /* Tableau : sur téléphone, seules les 6 dernières éditions sont affichées (classe « vieux ») */
+  const vieux = (i) => (i < n - 6 ? ' vieux' : '')
+  const mouvement = ({ evolution: e }) => {
+    if (e === null) return '<span class="new">Nouveau</span>'
+    if (!e) return '<span aria-label="stable">=</span>'
+    return `<span class="${e > 0 ? 'plus' : ''}">${e > 0 ? '+' : '−'}${Math.abs(e)}</span>`
   }
   const dessiner = () => {
     const critere = document.querySelector('[name=tri]:checked').value
     const q = slug($('recherche').value)
     const lignes = classer(classement, critere).filter((j) => j.id.includes(q))
-    $('tableau').innerHTML = `<thead><tr><th scope="col">Rang</th><th scope="col">Joueur</th>${annees.map((a) => `<th scope="col">${a}</th>`).join('')}
-      ${Object.entries(LIBELLES).map(([c, l]) => `<th scope="col" class="val${c === critere ? ' actif-t' : ''}">${l}</th>`).join('')}</tr></thead><tbody>
-      ${lignes.map((j) => `<tr class="${j.rang === 1 ? 'tete' : ''}"><td class="rang">${j.rang}${critere === 'points' ? mouvement(j) : ''}</td>
+    const actif = (c) => (c === critere ? ' actif' : '')
+    $('tableau').innerHTML = `<thead><tr><th scope="col" class="rang"><span class="sr">Rang</span></th><th scope="col" class="joueur">Joueur</th>
+      ${n > 1 ? `<th scope="col" class="evol" title="Places gagnées ou perdues au général depuis ${annees[n - 2]}">Évol.</th>` : ''}
+      ${annees.map((a, i) => `<th scope="col" class="annee${vieux(i)}"><span class="siecle">${String(a).slice(0, 2)}</span>${String(a).slice(2)}</th>`).join('')}
+      ${Object.entries(LIBELLES).map(([c, l]) => `<th scope="col" class="val${actif(c)}">${l}</th>`).join('')}</tr></thead><tbody>
+      ${lignes.map((j) => `<tr><td class="rang">${j.rang}</td>
         <td class="joueur"><button type="button" data-j="${j.id}">${esc(j.nom)}</button></td>
-        ${annees.map((a) => `<td class="annee" data-a="${String(a).slice(2)}"><i class="${couleur(j.places[a])}">${j.places[a] ?? '<span aria-hidden="true">–</span><span class="sr">non classé</span>'}</i></td>`).join('')}
-        ${Object.keys(LIBELLES).map((c) => `<td class="val${c === critere ? ' actif' : ''}" data-u="${UNITES[c]}${j[c] > 1 ? 's' : ''}">${j[c]}</td>`).join('')}</tr>`).join('')}</tbody>`
+        ${n > 1 ? `<td class="evol">${critere === 'points' ? mouvement(j) : ''}</td>` : ''}
+        ${annees.map((a, i) => `<td class="annee${vieux(i)}"><i class="${couleur(j.places[a])}">${j.places[a] ?? '<span aria-hidden="true">·</span><span class="sr">non classé</span>'}</i></td>`).join('')}
+        ${Object.keys(LIBELLES).map((c) => `<td class="val${actif(c)}">${j[c]}</td>`).join('')}</tr>`).join('')}</tbody>`
     $('tableau').hidden = !lignes.length
     $('vide').textContent = lignes.length ? '' : 'Aucun joueur à ce nom dans les classements.'
   }
@@ -57,13 +50,9 @@ function demarrer(S) {
   dessiner()
 
   /* Éditions, la plus récente d'abord */
-  const champions = new Set(editions.map((e) => e.classement[0]).filter(Boolean))
-  const connus = editions.filter((e) => e.classement[0]).length
-  $('editions-titre').textContent = champions.size === connus && connus > 1 ? `${connus} éditions, ${connus}\u00a0champions différents` : `${n} éditions, ${champions.size} champions`
-  const bouton = (nom, style = '') => (nom ? `<button type="button" data-j="${slug(nom)}"${style}>${esc(nom)}</button>` : '<span>Inconnu</span>')
+  const bouton = (nom) => (nom ? `<button type="button" data-j="${slug(nom)}">${esc(nom)}</button>` : '<span>Inconnu</span>')
   $('grille').innerHTML = [...editions].reverse().map(({ annee, classement: c }) => `<article><h3>${annee}</h3>
-    <p class="champion">${suit('pique')}Champion</p>${bouton(c[0], ` style="--t:${(c[0] ?? '').length > 8 ? 28 : 34}px"`)}
-    <ol>${c.slice(1).map((nom, i) => `<li class="${i < 2 ? 'pod' : ''}"><span>${ord(i + 2)}</span>${bouton(nom)}</li>`).join('')}</ol></article>`).join('')
+    <ol>${c.map((nom, i) => `<li${nom ? '' : ' class="inconnu"'}><span>${i + 1}</span>${bouton(nom)}</li>`).join('')}</ol></article>`).join('')
 
   /* Records */
   const record = (titre, cle, dire, vivier = classement, sens = Math.max) => {
@@ -81,9 +70,8 @@ function demarrer(S) {
     record('La meilleure place moyenne', 'moyenne', (v) => `${virgule(v)} de moyenne, sur 2 éditions ou plus`, classement.filter((j) => j.presences > 1), Math.min),
     record('La plus belle remontée', 'evolution', (v) => `${pl(v, 'place')} de mieux au général en ${annees[n - 1]}`, classement.filter((j) => j.evolution > 0)),
   ].join('')
-  $('bareme').style.setProperty('--n', bareme.length)
-  $('bareme').innerHTML = bareme.map((p, i) => `<li style="--h:${p / bareme[0]}"><b><span>${p}<span class="sr"> points</span></span></b>${ord(i + 1)}</li>`).join('')
-  $('maj').textContent = `${classement.length} joueurs classés en ${n} éditions`
+  $('bareme').innerHTML = bareme.map((p, i) => `<li><span>${ord(i + 1)}</span><b>${p}<span class="sr"> points</span></b></li>`).join('')
+  $('maj').textContent = `Mis à jour après l'édition ${annees[n - 1]}`
 
   /* Fiche joueur, adressable par lien (#joueur-thib) */
   const fiche = $('fiche')
@@ -95,7 +83,7 @@ function demarrer(S) {
       <h2 id="fiche-nom">${esc(j.nom)}</h2><p>${ord(j.rang)} au classement général, ${pl(j.points, 'point')}</p>
       <ol class="parcours" aria-label="Place par édition">${annees.map((a) => {
         const p = j.places[a]
-        return `<li><b class="${couleur(p)}" style="--h:${p ? ((max + 1 - p) / max) * 100 : 0}%">${p ? ord(p) : '–'}</b>${a}</li>`
+        return `<li class="${couleur(p)}"><b>${p ? ord(p) : '–'}</b><i style="--h:${p ? ((max + 1 - p) / max) * 100 : 0}px"></i>${a}</li>`
       }).join('')}</ol>
       <dl>${[['Titres', j.titres], ['Podiums', j.podiums], ['Présences', j.presences], ['Meilleure place', ord(j.meilleure)], ['Place moyenne', virgule(j.moyenne)], ['Points par édition', virgule(j.points / j.presences)]]
         .map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl>`

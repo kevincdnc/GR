@@ -18,3 +18,4 @@ Classement, évolutions, records et fiches joueurs sont recalculés tout seuls (
 fichier mal rempli (année en double, joueur classé deux fois…) : le site en ligne reste alors inchangé.
 
 `og.png` est l'image d'aperçu des liens partagés (1200 × 630).
+Sur téléphone, le tableau montre les 6 dernières éditions ; la fiche d'un joueur les montre toutes.
