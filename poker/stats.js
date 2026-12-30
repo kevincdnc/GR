@@ -86,7 +86,7 @@ function joueurs({ bareme }, editions) {
   }))
 }
 
-// Rang partagé uniquement en cas d'égalité parfaite sur tous les critères
+// Rang partagé à égalité sur le critère choisi ; les autres ne servent qu'à ordonner les ex æquo
 const DEPARTAGE = ['points', 'titres', 'podiums', 'meilleure']
 export function classer(liste, critere = 'points') {
   const cles = [critere, ...DEPARTAGE.filter((c) => c !== critere)]
@@ -97,7 +97,7 @@ export function classer(liste, critere = 'points') {
   const tri = [...liste].sort((a, b) => cmp(a, b) || a.nom.localeCompare(b.nom, 'fr'))
   let rang = 0
   return tri.map((j, i) => {
-    if (!i || cmp(tri[i - 1], j)) rang = i + 1
+    if (!i || tri[i - 1][critere] !== j[critere]) rang = i + 1
     return { ...j, rang }
   })
 }
@@ -112,8 +112,6 @@ export function calculer(data) {
     const totaux = lignes.length ? { joueurs: lignes.length, recaves: somme(0), addons: somme(1), mises: lignes.length + somme(0) + somme(1) } : null
     return { ...e, classement: e.classement.map(nommer), feuille, totaux }
   })
-  const avant = new Map(classer(joueurs(data, editions.slice(0, -1))).filter((j) => j.top).map((j) => [j.id, j.rang]))
-  // evolution : places gagnées depuis l'édition précédente, null pour une première entrée au classement
-  const classement = classer(joueurs(data, editions)).map((j) => ({ ...j, evolution: avant.has(j.id) ? avant.get(j.id) - j.rang : null }))
+  const classement = classer(joueurs(data, editions))
   return { bareme: data.bareme, editions, annees: editions.map((e) => e.annee), classement }
 }

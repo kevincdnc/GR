@@ -19,11 +19,28 @@ function demarrer(S) {
 
   /* Tableau : sur téléphone, seules les 6 dernières éditions sont affichées (classe « vieux ») */
   const vieux = (i) => (i < n - 6 ? ' vieux' : '')
-  const mouvement = ({ evolution: e }) => {
-    if (e === null) return '<span class="new">Nouveau</span>'
-    if (!e) return '<span aria-label="stable">=</span>'
-    return `<span class="${e > 0 ? 'plus' : ''}">${e > 0 ? '+' : '−'}${Math.abs(e)}</span>`
-  }
+
+  // Page Classement : rang (écrit une seule fois pour les ex æquo), nom, points, places qui ont rapporté
+  const medailles = ['🥇', '🥈', '🥉']
+  const marques = classement.filter((j) => j.points)
+  $('annees').textContent = annees.join(' / ')
+  $('general').innerHTML = `<thead><tr><th scope="col">Classement</th><th scope="col">Nom</th><th scope="col">Points</th><th scope="col">Détails</th></tr></thead><tbody>
+    ${marques.map((j, i) => {
+      const exaequo = i && marques[i - 1].rang === j.rang
+      const details = annees.filter((a) => bareme[j.places[a] - 1]).map((a) => `<span>${a} : <b>${ord(j.places[a])}</b></span>`).join(', ')
+      return `<tr><td><span class="medaille" aria-hidden="true">${exaequo ? '' : medailles[j.rang - 1] ?? ''}</span><span class="${exaequo ? 'sr' : ''}">${ord(j.rang)}</span></td>
+        <td><button type="button" data-j="${j.id}">${esc(j.nom)}</button></td><td><b>${j.points}</b><small> ${j.points > 1 ? 'pts' : 'pt'}</small><i style="--l:${j.points / marques[0].points}"></i></td><td>${details}</td></tr>`
+    }).join('')}</tbody>`
+
+  const trophee = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1.500A3.500 3.500 0 0 0 7.500 11M17 6h3v1.500a3.500 3.500 0 0 1-3.500 3.500M12 15v3M8.500 21v-1.500A1.500 1.500 0 0 1 10 18h4a1.500 1.500 0 0 1 1.500 1.500V21z"/></svg>'
+  const vainqueurs = editions.map((e) => ({ annee: e.annee, j: classement.find((j) => e.classement[0] && j.id === slug(e.classement[0])) })).filter((v) => v.j)
+  $('champions').innerHTML = vainqueurs.map(({ annee, j }) => `<li><span>${annee}</span>${trophee}<button type="button" data-j="${j.id}">${esc(j.nom)}</button><small>${pl(j.titres, 'titre')}</small></li>`).join('')
+  // Points identifiés : ceux des places dont on connaît le joueur, sur tous ceux mis en jeu
+  const identifies = classement.reduce((t, j) => t + j.points, 0)
+  const enJeu = n * bareme.reduce((t, p) => t + p, 0)
+  $('historique').innerHTML = [['Éditions disputées', n], ['Joueurs recensés', classement.length], ['Champions différents', new Set(vainqueurs.map((v) => v.j.id)).size], ['Points attribués identifiés', `${identifies} / ${enJeu}`]]
+    .map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')
+
   // Case d'une année : place, simple participation, ou rien
   const caseAnnee = (j, a) => {
     if (j.places[a]) return `<i class="${couleur(j.places[a])}">${j.places[a]}</i>`
@@ -40,12 +57,10 @@ function demarrer(S) {
     $('tous').setAttribute('aria-expanded', tous)
     const actif = (c) => (c === critere ? ' actif' : '')
     $('tableau').innerHTML = `<thead><tr><th scope="col" class="rang"><span class="sr">Rang</span></th><th scope="col" class="joueur">Joueur</th>
-      ${n > 1 ? `<th scope="col" class="evol" title="Places gagnées ou perdues au général depuis ${annees[n - 2]}">Évol.</th>` : ''}
       ${annees.map((a, i) => `<th scope="col" class="annee${vieux(i)}"><span class="siecle">${String(a).slice(0, 2)}</span>${String(a).slice(2)}</th>`).join('')}
       ${Object.entries(COLONNES).map(([c, l]) => `<th scope="col" class="val${actif(c)}"${c === critere ? ' aria-sort="descending"' : ''}><button type="button" data-tri="${c}">${l}</button></th>`).join('')}</tr></thead><tbody>
       ${lignes.map((j) => `<tr><td class="rang">${j.rang}</td>
         <td class="joueur"><button type="button" data-j="${j.id}">${esc(j.nom)}</button></td>
-        ${n > 1 ? `<td class="evol">${critere === 'points' && j.top ? mouvement(j) : ''}</td>` : ''}
         ${annees.map((a, i) => `<td class="annee${vieux(i)}">${caseAnnee(j, a)}</td>`).join('')}
         ${Object.keys(COLONNES).map((c) => `<td class="val${actif(c)}">${j[c]}</td>`).join('')}</tr>`).join('')}</tbody>`
     $('tableau').hidden = !lignes.length
@@ -100,10 +115,10 @@ function demarrer(S) {
     record('Le plus généreux', 'mises', (v) => `${v} mises, jamais payé`, classement.filter((j) => !j.payees)),
     pleine ? `<div><dt>Plus grosse édition</dt><dd>${pleine.annee}</dd><dd>${pleine.totaux.joueurs} joueurs, ${pleine.totaux.mises} mises</dd></div>` : '',
   ].join('')
-  $('bareme').innerHTML = bareme.map((p, i) => `<li><span>${ord(i + 1)}</span><b>${p}<span class="sr"> points</span></b></li>`).join('')
+  $('bareme').innerHTML = bareme.map((p, i) => `<li><span>${ord(i + 1)}</span> <b>${p}</b></li>`).join('') + `<li><span>${ord(bareme.length + 1)} et +</span> <b>0</b></li>`
   $('maj').textContent = `Mis à jour après l'édition ${annees[n - 1]}`
 
-  /* Fiche joueur, adressable par lien (#joueur-thib) */
+  /* Pages : #classement, #statistiques, #editions. Fiche joueur, adressable par lien (#joueur-thib) */
   const fiche = $('fiche')
   const ouvrir = (id) => {
     const j = classement.find((x) => x.id === id)
@@ -120,7 +135,22 @@ function demarrer(S) {
         .map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl>`
     if (!fiche.open) fiche.showModal()
   }
+  const VUES = ['classement', 'statistiques', 'editions']
+  const montrer = (vue) => {
+    for (const v of VUES) {
+      $(`vue-${v}`).hidden = v !== vue
+      const lien = document.querySelector(`nav [href="#${v}"]`)
+      if (v === vue) lien.setAttribute('aria-current', 'page')
+      else lien.removeAttribute('aria-current')
+    }
+  }
+  let vue = 'classement'
   const suivreLien = () => {
+    const h = location.hash.slice(1)
+    // #mises et #records : anciens liens
+    const cible = VUES.includes(h) ? h : ['mises', 'records'].includes(h) ? 'statistiques' : h.startsWith('joueur-') ? vue : 'classement'
+    if (cible !== vue) scrollTo(0, 0)
+    montrer(vue = cible)
     const id = location.hash.match(/^#joueur-(.+)/)?.[1]
     if (id) ouvrir(id)
     else if (fiche.open) fiche.close()
@@ -130,7 +160,7 @@ function demarrer(S) {
     if (b) { history.replaceState(null, '', `#joueur-${b.dataset.j}`); ouvrir(b.dataset.j) }
     else if (e.target === fiche || e.target.closest('#fermer')) fiche.close()
   })
-  fiche.addEventListener('close', () => { if (location.hash.startsWith('#joueur-')) history.replaceState(null, '', '#classement') })
+  fiche.addEventListener('close', () => { if (location.hash.startsWith('#joueur-')) history.replaceState(null, '', `#${vue}`) })
   addEventListener('hashchange', suivreLien)
   suivreLien()
 }
@@ -141,5 +171,5 @@ try {
   demarrer(calculer(await r.json()))
 } catch (e) {
   console.error(e)
-  $('vide').textContent = "Le classement n'a pas pu être chargé. Rechargez la page dans un instant."
+  $('erreur').textContent = "Le classement n'a pas pu être chargé. Rechargez la page dans un instant."
 }

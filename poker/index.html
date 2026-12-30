@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hénaff Poker Day Classement</title>
-<meta name="claude:search" content="Classement de tous les temps d'un tournoi de poker annuel : leaderboard, résultats par édition, mises et recaves, joueurs jamais payés et fiche de chaque joueur. On trie, on cherche un joueur et on ouvre son parcours. Tableau sobre sur fond bleu nuit, touches de jaune doré.">
+<meta name="claude:search" content="Classement général d'un tournoi de poker annuel : rang, points et détail par année, barème, puis pages statistiques et résultats par édition, mises et recaves, joueurs jamais payés et fiche de chaque joueur. On trie, on cherche un joueur et on ouvre son parcours. Tableau sobre sur fond bleu nuit, touches de jaune doré.">
 <meta name="description" content="Le classement de tous les temps du Hénaff Poker Day : points, titres, podiums et résultats de chaque édition depuis 2021.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hénaff Poker Day Classement">
@@ -14,31 +14,48 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15156B">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="large">
-    <a class="logo" href="#classement"><span>Hénaff</span> Poker Day <small>Classement</small></a>
-    <nav aria-label="Sections">
+    <a class="logo" href="#classement"><img src="logo.svg" alt="Hénaff Poker Day" width="228" height="20"></a>
+    <nav aria-label="Pages">
       <a href="#classement">Classement</a>
-      <a href="#mises">Mises</a>
+      <a href="#statistiques">Statistiques</a>
       <a href="#editions">Éditions</a>
-      <a href="#points">Barème</a>
     </nav>
   </div>
 </header>
 
 <main class="large">
-  <section id="classement">
+  <section id="vue-classement">
     <h1>Classement général</h1>
-    <p id="accroche" class="note">Hénaff Poker Day, toutes éditions confondues</p>
+    <p id="annees" class="note"></p>
+    <table id="general"></table>
+    <p id="erreur" role="status"></p>
+    <noscript><p>Le classement a besoin de JavaScript pour s'afficher.</p></noscript>
+    <h2 id="bareme-titre">Barème des points</h2>
+    <ol id="bareme" aria-labelledby="bareme-titre"></ol>
+    <h2>Hall of Fame</h2>
+    <ol id="champions"></ol>
+    <h2>Statistiques historiques</h2>
+    <dl id="historique"></dl>
+  </section>
+
+  <section id="vue-statistiques" hidden>
+    <h1>Statistiques</h1>
+    <p id="accroche" class="note"></p>
     <dl id="liste-records"></dl>
+    <h2>Qui a misé, qui a touché</h2>
+    <p class="note">Une mise = une cave, une recave ou un add-on.<span id="sans-feuille"></span></p>
+    <div id="palmares"></div>
+    <h2>Tous les joueurs</h2>
     <div class="outils">
       <p class="note aide">Cliquez sur une colonne pour trier, sur un joueur pour voir son parcours.</p>
       <fieldset id="tri">
-        <legend class="sr">Classer par</legend>
+        <legend class="sr">Trier par</legend>
         <label><input type="radio" name="tri" id="tri-points" value="points" checked><span>Points</span></label>
         <label><input type="radio" name="tri" id="tri-payees" value="payees"><span>Payées</span></label>
         <label><input type="radio" name="tri" id="tri-mises" value="mises"><span>Mises</span></label>
@@ -50,29 +67,16 @@
     <p id="vide" role="status"></p>
     <button type="button" id="tous" aria-expanded="false"></button>
     <p class="note legende"><span><i class="p1">1</i>victoire</span><span><i class="p3">2</i>podium</span><span><i>4</i>classé</span><span><i class="pr">•</i>a joué, hors classement</span></p>
-    <noscript><p>Le classement a besoin de JavaScript pour s'afficher.</p></noscript>
   </section>
 
-  <section id="mises">
-    <h2>Qui a misé, qui a touché</h2>
-    <p class="note">Une mise = une cave, une recave ou un add-on.<span id="sans-feuille"></span></p>
-    <div id="palmares"></div>
-  </section>
-
-  <section id="editions">
-    <h2>Résultats par édition</h2>
+  <section id="vue-editions" hidden>
+    <h1>Résultats par édition</h1>
+    <p class="note">En blanc, les places payées.</p>
     <div class="defile" tabindex="0" role="region" aria-label="Résultats par édition"><table id="grille"></table></div>
-  </section>
-
-  <section id="points">
-    <h2>Barème</h2>
-    <p class="note">Points attribués selon la place, à chaque édition.</p>
-    <ol id="bareme"></ol>
-    <p class="note">En cas d'égalité : nombre de titres, puis de podiums, puis meilleure place. Une participation compte dès que le joueur figure sur la feuille d'inscription ou dans le classement.</p>
   </section>
 </main>
 
-<footer><div class="large"><span class="logo"><span>Hénaff</span> Poker Day <small>Classement</small></span><span id="maj"></span></div></footer>
+<footer><div class="large"><img src="logo.svg" alt="Hénaff Poker Day" width="183" height="16"><span id="maj"></span></div></footer>
 
 <dialog id="fiche" aria-labelledby="fiche-nom"></dialog>
 <script type="module" src="app.js"></script>

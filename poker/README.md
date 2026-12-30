@@ -20,10 +20,11 @@ Tout se passe dans [`resultats.json`](resultats.json) : ajouter un bloc à `edit
 - `feuille` : tous les inscrits, avec `[recaves, add-on]`. La cave est comptée d'office. Facultatif si la feuille est perdue.
   Une ligne illisible s'écrit `"?"` : elle compte dans les totaux, sans joueur.
 - Toujours écrire un joueur de la même façon. S'il a deux noms, les relier dans `alias` : `"alias": { "Autre nom": "Nom affiché" }`.
-- `bareme` : points de la 1re à la 9e place. Au-delà, 0 point.
+- `bareme` : points de la 1re à la 8e place. Au-delà, 0 point.
 
-Classement, évolutions, records et fiches joueurs sont recalculés tout seuls (`stats.js`). Le build refuse un
+Classement, records et fiches joueurs sont recalculés tout seuls (`stats.js`). Le build refuse un
 fichier mal rempli (année en double, joueur classé deux fois…) : le site en ligne reste alors inchangé.
 
 `og.png` est l'image d'aperçu des liens partagés (1200 × 630).
 Sur téléphone, le tableau montre les 6 dernières éditions ; la fiche d'un joueur les montre toutes.
+`logo.svg` : lettrage officiel, vectorisé depuis l'affiche. Pages : `#classement`, `#statistiques`, `#editions`.
