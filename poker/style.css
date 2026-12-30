@@ -77,6 +77,7 @@ tbody tr:hover{background:var(--blue-800)}
 /* Petits classements */
 #palmares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 #palmares article{background:var(--blue-800);border:1px solid var(--blue-700);border-radius:12px;padding:24px 24px 10px}
+#palmares article:last-child:nth-child(odd){grid-column:1/-1}
 #palmares h3{font-size:21px;font-weight:500;line-height:1.25}
 #palmares .note{font-size:15px;margin:2px 0 14px}
 #palmares li{border-top:1px solid var(--blue-700)}

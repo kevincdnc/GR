@@ -59,7 +59,7 @@ function demarrer(S) {
     <tfoot>${[['Joueurs', (e) => e.totaux?.joueurs ?? `${e.auMoins}+`], ['Cave/add-on', (e) => e.totaux?.mises], ['Payées', (e) => e.payes]]
       .map(([t, f]) => `<tr><th scope="row">${t}</th>${recentes.map((e) => `<td>${f(e) ?? '<span class="inconnu">n.c.</span>'}</td>`).join('')}</tr>`).join('')}</tfoot>`
 
-  /* Quatre petits classements, top 5 */
+  /* Petits classements, top 5 */
   const manquantes = editions.filter((e) => !e.totaux).map((e) => e.annee)
   if (manquantes.length) $('sans-feuille').textContent = ` ${liste.format(manquantes.map(String))} non compté, feuille d'inscription manquante.`
   const palmares = (titre, note, vivier, cle, valeur, detail, departage = 'presences') => `<article><h3>${titre}</h3><p class="note">${note}</p><ol>${
@@ -70,6 +70,7 @@ function demarrer(S) {
     palmares('Les plus gros fishs 🐟', 'Le plus de caves/add-ons, jamais une place payée', classement.filter((j) => !j.payees), 'mises', (j) => j.mises, (j) => pl(j.presences, 'participation')),
     palmares('Les habitués de la table finale 🃏', 'Le plus de fois dans les 9 premiers', classement, 'top', (j) => j.top, (j) => `meilleure place : ${ord(j.meilleure)}`, 'points'),
     palmares('Les plus rentables 🎯', 'Points par cave/add-on, dès 2 participations', classement.filter((j) => j.caves > 1), 'rendement', (j) => virgule(j.rendement), (j) => `${pl(j.pointsMises, 'point')} pour ${caves(j.mises)}`),
+    palmares('Toujours là, jamais un point 💪', 'Le plus de participations sans marquer un seul point', classement.filter((j) => !j.points), 'presences', (j) => j.presences, (j) => (j.presences === n ? 'toutes les éditions' : `${j.presences} éditions sur ${n}`), 'mises'),
   ].join('')
   $('bareme').innerHTML = bareme.map((p, i) => `<li><span>${ord(i + 1)}</span> <b>${p}</b></li>`).join('') + `<li><span>${ord(bareme.length + 1)} et +</span> <b>0</b></li>`
   $('maj').textContent = `Mis à jour après l'édition ${annees[n - 1]}`
