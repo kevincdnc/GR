@@ -77,7 +77,7 @@ function demarrer(S) {
     vivier.filter((j) => j[cle] > 0).sort((a, b) => b[cle] - a[cle] || b.presences - a.presences || a.nom.localeCompare(b.nom, 'fr')).slice(0, 8)
       .map((j) => `<li><button type="button" data-j="${j.id}"><span>${esc(j.nom)}</span><small>${detail(j)}</small><b>${valeur(j)}</b></button></li>`).join('')}</ol></article>`
   $('palmares').innerHTML = [
-    palmares('Jamais payés', 'Le plus de mises sans une seule place payée', classement.filter((j) => !j.payees), 'mises', (j) => j.mises, (j) => `${pl(j.presences, 'participation')}, ${pl(j.recaves, 'recave')}`),
+    palmares('Les plus gros fishs 🐟', 'Le plus de mises, jamais une place payée', classement.filter((j) => !j.payees), 'mises', (j) => j.mises, (j) => `${pl(j.caves, 'cave')}, ${pl(j.recaves, 'recave')}, ${pl(j.addons, 'add-on')}`),
     palmares('Plus gros miseurs', 'Total des mises, toutes éditions', classement, 'mises', (j) => j.mises, (j) => (j.payees ? `${j.payees} place${j.payees > 1 ? 's' : ''} payée${j.payees > 1 ? 's' : ''}` : 'jamais payé')),
     palmares('Rois de la recave', 'Total des recaves, toutes éditions', classement, 'recaves', (j) => j.recaves, (j) => `jusqu'à ${j.maxRecaves} en ${j.anneeMax}`),
     palmares('Meilleur rendement', 'Points par mise, dès 2 participations', classement.filter((j) => j.caves > 1), 'rendement', (j) => virgule(j.rendement), (j) => `${pl(j.pointsMises, 'point')} pour ${pl(j.mises, 'mise')}`),
