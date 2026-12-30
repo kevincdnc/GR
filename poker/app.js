@@ -44,7 +44,7 @@ function demarrer(S) {
   // Case d'une année : place, simple participation, ou rien
   const caseAnnee = (j, a) => {
     if (j.places[a]) return `<i class="${couleur(j.places[a])}">${j.places[a]}</i>`
-    return j.engagements[a] ? '<i class="pr"><span aria-hidden="true">•</span><span class="sr">a joué, hors classement</span></i>' : '<i></i>'
+    return j.present[a] ? '<i class="pr"><span aria-hidden="true">•</span><span class="sr">a joué, hors classement</span></i>' : '<i></i>'
   }
   let critere = 'points'
   let tous = false
@@ -82,12 +82,12 @@ function demarrer(S) {
   const recentes = [...editions].reverse()
   $('grille').innerHTML = `<thead><tr><th scope="col">Place</th>${recentes.map((e) => `<th scope="col">${e.annee}</th>`).join('')}</tr></thead><tbody>
     ${Array.from({ length: Math.max(...editions.map((e) => e.classement.length)) }, (_, i) => `<tr><th scope="row">${i + 1}</th>${recentes.map(({ classement: c, payes }) => `<td class="${i < payes ? 'paye' : ''}">${i < c.length ? bouton(c[i]) : ''}</td>`).join('')}</tr>`).join('')}</tbody>
-    <tfoot>${[['Joueurs', (e) => e.totaux?.joueurs], ['Recaves', (e) => e.totaux?.recaves], ['Add-ons', (e) => e.totaux?.addons], ['Mises', (e) => e.totaux?.mises], ['Payées', (e) => e.payes]]
+    <tfoot>${[['Joueurs', (e) => e.totaux?.joueurs ?? `${e.auMoins}+`], ['Recaves', (e) => e.totaux?.recaves], ['Add-ons', (e) => e.totaux?.addons], ['Mises', (e) => e.totaux?.mises], ['Payées', (e) => e.payes]]
       .map(([t, f]) => `<tr><th scope="row">${t}</th>${recentes.map((e) => `<td>${f(e) ?? '<span class="inconnu">n.c.</span>'}</td>`).join('')}</tr>`).join('')}</tfoot>`
 
   /* Mises */
   const manquantes = editions.filter((e) => !e.totaux).map((e) => e.annee)
-  if (manquantes.length) $('sans-feuille').textContent = ` Feuille d'inscription ${liste.format(manquantes.map(String))} manquante, non comptée.`
+  if (manquantes.length) $('sans-feuille').textContent = ` Mises de ${liste.format(manquantes.map(String))} inconnues, non comptées.`
   const palmares = (titre, note, vivier, cle, valeur, detail) => `<article><h3>${titre}</h3><p class="note">${note}</p><ol>${
     vivier.filter((j) => j[cle] > 0).sort((a, b) => b[cle] - a[cle] || b.presences - a.presences || a.nom.localeCompare(b.nom, 'fr')).slice(0, 8)
       .map((j) => `<li><button type="button" data-j="${j.id}"><span>${esc(j.nom)}</span><small>${detail(j)}</small><b>${valeur(j)}</b></button></li>`).join('')}</ol></article>`
@@ -128,7 +128,7 @@ function demarrer(S) {
       <h2 id="fiche-nom">${esc(j.nom)}</h2><p>${j.top ? `${ord(j.rang)} au classement général, ${pl(j.points, 'point')}` : 'Pas encore entré au classement'}</p>
       <ol class="parcours${j.top ? '' : ' plat'}" aria-label="Place par édition">${annees.map((a) => {
         const p = j.places[a]
-        return `<li class="${couleur(p)}"><b>${p ? ord(p) : j.engagements[a] ? '•' : ''}</b><i style="--h:${p ? ((max + 1 - p) / max) * 100 : 0}px"></i>${a}<small>${j.engagements[a] ? `${j.engagements[a].mises}<span class="sr"> mises</span>` : '–'}</small></li>`
+        return `<li class="${couleur(p)}"><b>${p ? ord(p) : j.present[a] ? '•' : ''}</b><i style="--h:${p ? ((max + 1 - p) / max) * 100 : 0}px"></i>${a}<small>${j.engagements[a] ? `${j.engagements[a].mises}<span class="sr"> mises</span>` : '–'}</small></li>`
       }).join('')}</ol>
       <p class="cle">Sous chaque année : nombre de mises, soit ${j.mises} au total</p>
       <dl>${[['Titres', j.titres], ['Podiums', j.podiums], ['Places payées', j.payees], ['Participations', j.presences], ['Meilleure place', j.top ? ord(j.meilleure) : '–'], ['Place moyenne', j.top ? virgule(j.moyenne) : '–'], ['Caves', j.caves], ['Recaves', j.recaves], ['Add-ons', j.addons]]

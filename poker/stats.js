@@ -26,7 +26,7 @@ export function verifier({ bareme, alias = {}, editions }) {
       noms.set(id, nom)
     }
   }
-  for (const { annee, payes, classement, feuille = {} } of editions) {
+  for (const { annee, payes, classement, feuille = {}, participants = [] } of editions) {
     if (!Number.isInteger(annee)) throw new Error(`année invalide : ${annee}`)
     if (annees.has(annee)) throw new Error(`${annee} apparaît deux fois`)
     annees.add(annee)
@@ -34,6 +34,8 @@ export function verifier({ bareme, alias = {}, editions }) {
     if (!Number.isInteger(payes) || payes < 1) throw new Error(`${annee} : « payes » (nombre de places payées) manquant`)
     controler(annee, classement.filter((n) => n !== null), 'le classement')
     controler(annee, Object.keys(feuille).filter((n) => n !== ILLISIBLE), 'la feuille')
+    if (!Array.isArray(participants)) throw new Error(`${annee} : « participants » doit être une liste de noms`)
+    controler(annee, participants, 'les participants')
     for (const [nom, m] of Object.entries(feuille)) {
       if (!Array.isArray(m) || m.length !== 2 || m.some((v) => !Number.isInteger(v) || v < 0)) throw new Error(`${annee} : ${nom} doit valoir [recaves, add-on]`)
     }
@@ -45,12 +47,12 @@ function joueurs({ bareme }, editions) {
   const fiche = (nom) => {
     const id = slug(nom)
     if (!parId.has(id)) {
-      parId.set(id, { id, nom, places: {}, engagements: {}, points: 0, titres: 0, podiums: 0, payees: 0, top: 0, presences: 0,
+      parId.set(id, { id, nom, places: {}, engagements: {}, present: {}, points: 0, titres: 0, podiums: 0, payees: 0, top: 0, presences: 0,
         meilleure: Infinity, somme: 0, caves: 0, recaves: 0, addons: 0, mises: 0, pointsMises: 0, maxRecaves: 0, anneeMax: null })
     }
     return parId.get(id)
   }
-  for (const { annee, payes, classement, feuille } of editions) {
+  for (const { annee, payes, classement, feuille, participants } of editions) {
     const presents = new Set()
     classement.forEach((nom, k) => {
       if (nom === null) return
@@ -78,7 +80,8 @@ function joueurs({ bareme }, editions) {
       if (recaves > j.maxRecaves) { j.maxRecaves = recaves; j.anneeMax = annee }
       presents.add(j)
     }
-    for (const j of presents) j.presences++
+    for (const nom of participants) presents.add(fiche(nom))
+    for (const j of presents) { j.presences++; j.present[annee] = true }
   }
   return [...parId.values()].map((j) => ({ ...j,
     moyenne: j.top ? j.somme / j.top : null,
@@ -110,7 +113,11 @@ export function calculer(data) {
     const lignes = Object.values(feuille)
     const somme = (i) => lignes.reduce((t, m) => t + m[i], 0)
     const totaux = lignes.length ? { joueurs: lignes.length, recaves: somme(0), addons: somme(1), mises: lignes.length + somme(0) + somme(1) } : null
-    return { ...e, classement: e.classement.map(nommer), feuille, totaux }
+    const connus = e.classement.map(nommer)
+    const participants = (e.participants ?? []).map(nommer)
+    // Sans feuille : nombre minimum de joueurs, ceux dont on a la trace
+    const auMoins = new Set([...connus.filter(Boolean), ...participants]).size
+    return { ...e, classement: connus, participants, feuille, totaux, auMoins }
   })
   const classement = classer(joueurs(data, editions))
   return { bareme: data.bareme, editions, annees: editions.map((e) => e.annee), classement }

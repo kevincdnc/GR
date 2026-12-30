@@ -18,7 +18,8 @@
     {
       "annee": 2022,
       "payes": 4,
-      "classement": ["Tristan", "Thib", "Vince Q", "Boto", null, null, null, null]
+      "classement": ["Tristan", "Thib", "Vince Q", "Boto", "Toto", "Kevin", "Lein", "Bruno", "Flavien"],
+      "participants": ["Niks", "Cyril", "Servan", "Pep", "Traon", "Antho C", "Antho G", "Rou", "Thom Prig"]
     },
     {
       "annee": 2023,

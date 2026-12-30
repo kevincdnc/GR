@@ -19,6 +19,7 @@ Tout se passe dans [`resultats.json`](resultats.json) : ajouter un bloc à `edit
 - `classement` : du 1er au dernier classé ; `null` pour une place dont le joueur est inconnu.
 - `feuille` : tous les inscrits, avec `[recaves, add-on]`. La cave est comptée d'office. Facultatif si la feuille est perdue.
   Une ligne illisible s'écrit `"?"` : elle compte dans les totaux, sans joueur.
+- `participants` : si la feuille est perdue, liste des joueurs dont on sait seulement qu'ils ont joué (sans les classés). Compte une participation, aucune mise.
 - Toujours écrire un joueur de la même façon. S'il a deux noms, les relier dans `alias` : `"alias": { "Autre nom": "Nom affiché" }`.
 - `bareme` : points de la 1re à la 8e place. Au-delà, 0 point.
 
