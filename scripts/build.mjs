@@ -262,6 +262,17 @@ export function build({ single = false } = {}) {
       throw new Error(`[poker] resultats.json : ${e.message}`)
     }
     cpSync(join(ROOT, 'poker'), join(out, 'poker'), { recursive: true, filter: (f) => !f.endsWith('README.md') })
+    // ?v= empreinte du contenu, comme pour les autres pages : jamais une nouvelle page avec un ancien script en cache
+    const versionner = (fichier, dans, avant, apres) => {
+      const v = createHash('sha1').update(readFileSync(join(out, 'poker', fichier))).digest('hex').slice(0, 10)
+      const cible = join(out, 'poker', dans)
+      const texte = readFileSync(cible, 'utf8')
+      if (!texte.includes(avant + fichier + apres)) throw new Error(`[poker] ${fichier} introuvable dans ${dans}`)
+      writeFileSync(cible, texte.replace(avant + fichier + apres, `${avant}${fichier}?v=${v}${apres}`))
+    }
+    versionner('stats.js', 'app.js', "'./", "'") // d'abord : change l'empreinte de app.js
+    versionner('app.js', 'index.html', 'src="', '"')
+    versionner('style.css', 'index.html', 'href="', '"')
     console.log(`dist/ prêt en ${Date.now() - t0} ms (${pages.length} pages, ${scripts.length} scripts)`)
     return
   }
