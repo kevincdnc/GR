@@ -16,16 +16,16 @@ function demarrer(S) {
   const n = annees.length
   document.documentElement.style.setProperty('--n', n)
 
-  // Classement : rang (écrit une seule fois pour les ex æquo), nom, points, places qui ont rapporté, participations
+  // Classement : rang (écrit une seule fois pour les ex æquo), nom, participations, places qui ont rapporté, points
   const medailles = ['🥇', '🥈', '🥉']
   const marques = classement.filter((j) => j.points)
   $('annees').textContent = annees.join(' / ')
-  $('general').innerHTML = `<thead><tr><th scope="col">Classement</th><th scope="col">Nom</th><th scope="col">Points</th><th scope="col">Détails</th><th scope="col">Participations</th></tr></thead><tbody>
+  $('general').innerHTML = `<thead><tr><th scope="col">Classement</th><th scope="col">Nom</th><th scope="col">Participations</th><th scope="col">Détails</th><th scope="col">Points</th></tr></thead><tbody>
     ${marques.map((j, i) => {
       const exaequo = i && marques[i - 1].rang === j.rang
       const details = annees.filter((a) => bareme[j.places[a] - 1]).map((a) => `<span>${a} : <b>${ord(j.places[a])}</b></span>`).join(', ')
       return `<tr${i < TOP ? '' : ' hidden'}><td><span class="medaille" aria-hidden="true">${exaequo ? '' : medailles[j.rang - 1] ?? ''}</span><span class="${exaequo ? 'sr' : ''}">${ord(j.rang)}</span></td>
-        <td><button type="button" data-j="${j.id}">${esc(j.nom)}</button></td><td><b>${j.points}</b><small> ${j.points > 1 ? 'pts' : 'pt'}</small></td><td>${details}</td><td>${j.presences}<small> particip.</small></td></tr>`
+        <td><button type="button" data-j="${j.id}">${esc(j.nom)}</button></td><td>${j.presences}<small> particip.</small></td><td>${details}</td><td><b>${j.points}</b><small> ${j.points > 1 ? 'pts' : 'pt'}</small></td></tr>`
     }).join('')}</tbody>`
 
   const suite = [...$('general').tBodies[0].rows].slice(TOP)
